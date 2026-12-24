@@ -4,6 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it } from "vitest";
 import { MemoryRouter } from "react-router-dom";
 import { AppRoutes } from "../src/App";
+import rosters from "../src/data/proposal-rosters.json";
 import {
   conference,
   milestones,
@@ -38,7 +39,6 @@ describe("CIPHER-2028 conference site", () => {
       "Call for Papers",
       "Paper Submission",
       "Registration",
-      "Committees",
       "Previous Edition",
       "Contact",
     ]);
@@ -49,6 +49,37 @@ describe("CIPHER-2028 conference site", () => {
     await user.click(within(navigation).getByRole("link", { name: "Paper Submission" }));
     expect(screen.getByRole("heading", { name: /submission details pending confirmation/i })).toBeInTheDocument();
     expect(menuButton).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("opens the Committee dropdown and navigates to the selected committee list", async () => {
+    const user = userEvent.setup();
+    renderRoute();
+
+    const committeeButton = screen.getByRole("button", { name: /committee/i });
+    await user.click(committeeButton);
+    expect(committeeButton).toHaveAttribute("aria-expanded", "true");
+    await user.click(screen.getByRole("link", { name: "Advisory Committee" }));
+
+    expect(screen.getByRole("heading", { name: "Advisory Committee" })).toBeInTheDocument();
+    expect(screen.getByText("Prof. Mufti Mahmud")).toBeInTheDocument();
+    expect(screen.getByText(/Professor, NTU UK/)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "National Advisory Committee" })).toBeInTheDocument();
+  });
+
+  it("uses the supplied NIT Jalandhar photo in the hero and shows the proposed dates", () => {
+    renderRoute();
+
+    expect(
+      screen.getByRole("img", {
+        name: "Main entrance gate of Dr. B. R. Ambedkar National Institute of Technology, Jalandhar",
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Important Dates · Tentative" })).toBeInTheDocument();
+    expect(screen.queryByText(conference.theme)).not.toBeInTheDocument();
+    for (const milestone of milestones) {
+      expect(screen.getByText(milestone.date)).toBeInTheDocument();
+    }
+    expect(screen.getByRole("img", { name: "Campus grounds and academic building at NIT Jalandhar" })).toBeInTheDocument();
   });
 
   it("serves direct route entry and presents the submission portal placeholder without a fabricated URL", () => {
@@ -75,23 +106,34 @@ describe("CIPHER-2028 conference site", () => {
     expect(screen.getByText("31 October 2027")).toBeInTheDocument();
   });
 
-  it("discloses that the full committee and speaker rosters are tentative", async () => {
-    const user = userEvent.setup();
+  it("shows proposed organizing roles and tentative speakers", () => {
     renderRoute("/committees");
 
-    expect(screen.getByText(/entire organizing committee, roles, affiliations, and committee rosters below are tentative/i)).toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: /view committee list/i })).toHaveLength(3);
+    expect(screen.getByRole("heading", { level: 2, name: "Organizing Committee" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Tentative speaker list" })).toBeInTheDocument();
-    expect(screen.getByText("Chief Patron")).toBeInTheDocument();
-    expect(screen.getByText("Prof. B. K. Kanaujia (Director, NIT Jalandhar)")).toBeInTheDocument();
     for (const speaker of speakers) {
       expect(screen.getByText(speaker.name)).toBeInTheDocument();
     }
-    expect(screen.getByText("Technical Program Committee (502)")).toBeInTheDocument();
-    await user.click(screen.getByText("International Advisory Committee (30)"));
-    expect(screen.getByText(/Prof\. Mufti Mahmud, Professor, NTU UK/)).toBeInTheDocument();
-    await user.click(screen.getByText("Technical Program Committee (502)"));
-    expect(screen.getByText("Dr. Tomohiro Hase,Ryukoku University, Seta, Japan")).toBeInTheDocument();
-    expect(screen.getByText("Dr. Sunil Kumar, K. L. University")).toBeInTheDocument();
+  });
+
+  it("shows the proposed organizing roles on their own page", () => {
+    renderRoute("/committees/organizing");
+
+    expect(screen.getByText("Chief Patron")).toBeInTheDocument();
+    expect(screen.getByText("Prof. B. K. Kanaujia (Director, NIT Jalandhar)")).toBeInTheDocument();
+  });
+
+  it("shows the full technical program roster on its own page", () => {
+    renderRoute("/committees/technical");
+
+    expect(
+      screen.getAllByRole("heading", { level: 2, name: "Technical Program Committee" }),
+    ).toHaveLength(2);
+    expect(screen.getAllByRole("listitem")).toHaveLength(rosters.technicalProgramCommittee.length);
+    expect(screen.getByText("Dr. Tomohiro Hase")).toBeInTheDocument();
+    expect(screen.getByText(/Ryukoku University, Seta, Japan/)).toBeInTheDocument();
+    expect(screen.getByText("Dr. Sunil Kumar")).toBeInTheDocument();
   });
 
   it("shows proposal fees, dates, and tentative labels on registration", () => {
@@ -128,6 +170,6 @@ describe("CIPHER-2028 conference site", () => {
     expect(screen.getByRole("heading", { name: "Conference contacts" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "ramana@nitj.ac.in" })).toHaveAttribute("href", "mailto:ramana@nitj.ac.in");
     expect(screen.getByRole("link", { name: "ankurkumar@nitj.ac.in" })).toHaveAttribute("href", "mailto:ankurkumar@nitj.ac.in");
-    expect(screen.getByText(/image pending verification/i)).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Campus grounds and academic building at NIT Jalandhar" })).toBeInTheDocument();
   });
 });

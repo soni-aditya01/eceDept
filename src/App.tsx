@@ -15,14 +15,19 @@ import { PageIntro } from "./components/PageIntro";
 import { ResponsiveTable } from "./components/ResponsiveTable";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
+import nitjGate from "./assets/images/nitj-gate.jpeg";
+import nitjCampus from "./assets/images/nitj-campus.png";
 
-function NeutralCampusPlaceholder() {
+function CampusPhoto() {
   return (
-    <div className="campus-placeholder" role="img" aria-label="NIT Jalandhar image pending verification">
-      <span className="placeholder-grid" aria-hidden="true" />
-      <span className="placeholder-label">NIT Jalandhar image pending verification</span>
-      <span className="placeholder-caption">A campus image will be added after verification.</span>
-    </div>
+    <figure className="campus-photo">
+      <img
+        alt="Campus grounds and academic building at NIT Jalandhar"
+        loading="lazy"
+        src={nitjCampus}
+      />
+      <figcaption>Dr. B. R. Ambedkar National Institute of Technology, Jalandhar</figcaption>
+    </figure>
   );
 }
 
@@ -48,6 +53,9 @@ function SiteLayout() {
           <Route element={<PaperSubmissionPage />} path="/paper-submission" />
           <Route element={<RegistrationPage />} path="/registration" />
           <Route element={<CommitteesPage />} path="/committees" />
+          <Route element={<AdvisoryCommitteePage />} path="/committees/advisory" />
+          <Route element={<OrganizingCommitteePage />} path="/committees/organizing" />
+          <Route element={<TechnicalProgramCommitteePage />} path="/committees/technical" />
           <Route element={<PreviousEditionPage />} path="/previous-edition" />
           <Route element={<ContactPage />} path="/contact" />
           <Route element={<NotFoundPage />} path="*" />
@@ -66,44 +74,38 @@ function HomePage() {
   return (
     <>
       <section className="home-hero" aria-labelledby="home-title">
+        <img
+          alt="Main entrance gate of Dr. B. R. Ambedkar National Institute of Technology, Jalandhar"
+          className="home-hero-background"
+          fetchPriority="high"
+          src={nitjGate}
+        />
+        <div className="home-hero-shade" aria-hidden="true" />
         <div className="home-hero-copy">
-          <p className="eyebrow">Second edition · NIT Jalandhar</p>
-          <h1 id="home-title">Intelligent ideas.<br /><span>Connected futures.</span></h1>
-          <p className="home-title-long">{conference.title}</p>
-          <p className="theme-statement">{conference.theme}</p>
-          <div className="hero-actions">
-            <Button appearance="primary" as="a" href="/call-for-papers">
-              Explore the call for papers
-            </Button>
-            <Link className="text-link" to="/paper-submission">Paper submission details <span aria-hidden="true">→</span></Link>
-          </div>
+          <p className="eyebrow">2nd International Conference on</p>
+          <h1 id="home-title">
+            Intelligent Processing, Hardware, Electronics, and Radio Systems
+            <span>(CIPHER-2028)</span>
+          </h1>
         </div>
-        <div className="hero-visual">
-          <div className="hero-orbit" aria-hidden="true"><span /><span /><span /></div>
-          <div className="hero-visual-copy">
-            <strong>CIPHER</strong>
-            <span>2028</span>
-            <small>Research · Hardware · Radio</small>
-          </div>
-          <p className="hero-visual-note">Intelligent systems, converging disciplines</p>
+        <div className="hero-dates">
+          <h2 id="hero-dates-heading">Important Dates <span>· Tentative</span></h2>
+          <ol className="date-timeline">
+            {milestones.map(({ name, date }, index) => (
+              <li className={index === 0 ? "is-first" : ""} key={name}>
+                <span className="timeline-date">{date}</span>
+                <span className="timeline-dot" aria-hidden="true" />
+                <span className="timeline-label">{name}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="date-note">{conference.dateNote}</p>
         </div>
-      </section>
-
-      <section className="quick-facts" aria-label="Conference dates and venue">
-        <div className="fact-block">
-          <span className="fact-label">Proposed dates</span>
-          <strong>{conference.dates}</strong>
-          <small>Tentative · organizers remain flexible</small>
-        </div>
-        <div className="fact-block">
-          <span className="fact-label">Venue</span>
-          <strong>{conference.venueShort}</strong>
-          <small>Jalandhar, Punjab, India</small>
-        </div>
-        <div className="fact-block fact-edition">
-          <span className="fact-label">Conference</span>
-          <strong>2nd edition</strong>
-          <small>Intelligent processing &amp; systems</small>
+        <div className="hero-host">
+          <p>Organised by</p>
+          <strong>Dr. B. R. Ambedkar National Institute of Technology</strong>
+          <span>Jalandhar, Punjab, India</span>
+          <Link to="/call-for-papers">Explore conference details <span aria-hidden="true">→</span></Link>
         </div>
       </section>
 
@@ -141,7 +143,7 @@ function HomePage() {
       </section>
 
       <section className="home-bottom section-block">
-        <NeutralCampusPlaceholder />
+        <CampusPhoto />
         <div className="home-bottom-copy">
           <p className="eyebrow">Hosted at NIT Jalandhar</p>
           <h2>Ideas for next-generation intelligent systems.</h2>
@@ -331,45 +333,39 @@ function RegistrationPage() {
 function CommitteesPage() {
   return (
     <>
-      <PageIntro
-        eyebrow="People · proposed organization"
+      <CommitteePageTitle
         title="Committees"
-        description="Proposed organizers, advisors, and technical program committee for CIPHER-2028."
+        description="Browse the proposed committees for CIPHER-2028."
       />
       <section className="section-block committee-disclosure">
         <StatusNote>
-          The entire organizing committee, roles, affiliations, and committee
-          rosters below are tentative as identified in the proposal.
+          Committee membership and roles are tentative as identified in the proposal.
         </StatusNote>
       </section>
-      <section className="section-block" aria-labelledby="organizing-roles-heading">
-        <div className="section-heading compact-heading">
-          <div><p className="eyebrow">Conference organization</p><h2 id="organizing-roles-heading">Proposed organizing roles</h2></div>
-          <Badge appearance="tint" color="warning">Tentative roster</Badge>
-        </div>
-        <div className="role-grid">
-          {[...rosters.leadershipRoles, ...rosters.organizingRoles].map(({ role, members }) => (
-            <article className="role-card" key={role}>
-              <h3>{role}</h3>
-              <ul>{members.map((member, index) => <li key={`${role}-${index}`}>{member}</li>)}</ul>
-            </article>
-          ))}
-        </div>
-      </section>
-      <section className="section-block shaded-section" aria-labelledby="advisory-heading">
-        <div className="section-heading compact-heading">
-          <div><p className="eyebrow">Advisory and technical committees</p><h2 id="advisory-heading">Proposed committee rosters</h2></div>
-          <p className="muted-copy">Names and affiliations are transcribed from the proposal.</p>
-        </div>
-        <RosterDisclosure title={`International Advisory Committee (${rosters.internationalAdvisory.length})`}>
-          <RosterList entries={rosters.internationalAdvisory} />
-        </RosterDisclosure>
-        <RosterDisclosure title={`National Advisory Committee (${rosters.nationalAdvisory.length})`}>
-          <RosterList entries={rosters.nationalAdvisory} />
-        </RosterDisclosure>
-        <RosterDisclosure title={`Technical Program Committee (${rosters.technicalProgramCommittee.length})`}>
-          <RosterList entries={rosters.technicalProgramCommittee} />
-        </RosterDisclosure>
+      <section className="section-block committee-categories" aria-label="Committee sections">
+        {[
+          {
+            title: "Advisory Committee",
+            to: "/committees/advisory",
+            description: "International and national advisory members.",
+          },
+          {
+            title: "Organizing Committee",
+            to: "/committees/organizing",
+            description: "Proposed event leadership and organizing roles.",
+          },
+          {
+            title: "Technical Program Committee",
+            to: "/committees/technical",
+            description: "The proposed technical program reviewer roster.",
+          },
+        ].map((item) => (
+          <Card className="committee-category-card" key={item.to}>
+            <h2>{item.title}</h2>
+            <p>{item.description}</p>
+            <Link className="card-link" to={item.to}>View committee list <span aria-hidden="true">→</span></Link>
+          </Card>
+        ))}
       </section>
       <section className="section-block" aria-labelledby="speakers-heading">
         <div className="section-heading compact-heading">
@@ -387,20 +383,113 @@ function CommitteesPage() {
   );
 }
 
-function RosterDisclosure({ children, title }: { children: ReactNode; title: string }) {
+function AdvisoryCommitteePage() {
   return (
-    <details className="roster-disclosure">
-      <summary>{title}<span aria-hidden="true">+</span></summary>
-      {children}
-    </details>
+    <>
+      <CommitteePageTitle
+        title="Advisory Committee"
+        description="Proposed international and national advisory members."
+      />
+      <section className="section-block committee-disclosure">
+        <StatusNote>Advisory committee names and affiliations are tentative.</StatusNote>
+      </section>
+      <CommitteeRosterColumns
+        panels={[
+          { title: "International Advisory Committee", entries: rosters.internationalAdvisory },
+          { title: "National Advisory Committee", entries: rosters.nationalAdvisory },
+        ]}
+      />
+    </>
   );
 }
 
-function RosterList({ entries }: { entries: string[] }) {
+function OrganizingCommitteePage() {
   return (
-    <ol className="roster-list">
-      {entries.map((entry, index) => <li key={`${index}-${entry}`}>{entry}</li>)}
-    </ol>
+    <>
+      <CommitteePageTitle
+        title="Organizing Committee"
+        description="Proposed leadership and organizing roles for CIPHER-2028."
+      />
+      <section className="section-block committee-disclosure">
+        <StatusNote>Organizing roles, names, and affiliations are tentative.</StatusNote>
+        <div className="role-grid">
+          {[...rosters.leadershipRoles, ...rosters.organizingRoles].map(({ role, members }) => (
+            <article className="role-card" key={role}>
+              <h2>{role}</h2>
+              <ul>
+                {members.map((member, index) => (
+                  <li key={`${role}-${index}`}>{member}</li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}
+
+function TechnicalProgramCommitteePage() {
+  const midpoint = Math.ceil(rosters.technicalProgramCommittee.length / 2);
+
+  return (
+    <>
+      <CommitteePageTitle
+        title="Technical Program Committee"
+        description="Proposed technical program committee roster."
+      />
+      <section className="section-block committee-disclosure">
+        <StatusNote>Technical Program Committee names and affiliations are tentative.</StatusNote>
+      </section>
+      <CommitteeRosterColumns
+        panels={[
+          { title: "Technical Program Committee", entries: rosters.technicalProgramCommittee.slice(0, midpoint) },
+          { title: "Technical Program Committee", entries: rosters.technicalProgramCommittee.slice(midpoint) },
+        ]}
+      />
+    </>
+  );
+}
+
+function CommitteePageTitle({ title, description }: { title: string; description: string }) {
+  return (
+    <header className="committee-page-title">
+      <h1>{title}</h1>
+      <p>{description}</p>
+    </header>
+  );
+}
+
+function CommitteeRosterColumns({ panels }: { panels: { title: string; entries: string[] }[] }) {
+  return (
+    <section className="section-block committee-roster-columns">
+      {panels.map(({ title, entries }, panelIndex) => (
+        <article className="committee-roster-card" key={`${title}-${panelIndex}`}>
+          <h2>{title}</h2>
+          <ul className="committee-member-list">
+            {entries.map((entry, index) => (
+              <CommitteeMember entry={entry} key={`${panelIndex}-${index}`} />
+            ))}
+          </ul>
+        </article>
+      ))}
+    </section>
+  );
+}
+
+function CommitteeMember({ entry }: { entry: string }) {
+  let separator = entry.indexOf(",");
+  while (separator >= 0 && /\b[A-Z]\.$/.test(entry.slice(0, separator).trimEnd())) {
+    separator = entry.indexOf(",", separator + 1);
+  }
+  const name = separator < 0 ? entry.trim() : entry.slice(0, separator).trim();
+  const affiliation = separator < 0 ? "" : entry.slice(separator + 1).trim();
+
+  return (
+    <li>
+      <strong>{name}</strong>
+      {affiliation && `, ${affiliation}`}
+    </li>
   );
 }
 
@@ -427,7 +516,7 @@ function PreviousEditionPage() {
           </Button>
           <p className="small-note">Proceedings link supplied in the conference proposal.</p>
         </div>
-        <NeutralCampusPlaceholder />
+        <CampusPhoto />
       </section>
     </>
   );
@@ -447,7 +536,7 @@ function ContactPage() {
           <h2>Dr B R Ambedkar National Institute of Technology</h2>
           <p>Jalandhar, Punjab, India</p>
           <StatusNote>{conference.dates} · tentative proposed dates</StatusNote>
-          <NeutralCampusPlaceholder />
+          <CampusPhoto />
         </div>
         <div className="contact-details">
           <p className="eyebrow">Confirmed in proposal</p>
