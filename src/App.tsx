@@ -16,10 +16,50 @@ import { ResponsiveTable } from "./components/ResponsiveTable";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
 import { eceFacultyNames } from "./data/ece-faculty";
+import { homepageOrganizingCommittee } from "./data/homepage-organizing-committee";
 import nitjGate from "./assets/images/nitj-gate.jpeg";
 import nitjCampus from "./assets/images/nitj-campus.png";
 import nitjEceBuilding from "./assets/images/nitj-ece-building.jpg";
 import nitjEceDepartment from "./assets/images/nitj-ece-department.jpg";
+import profRKNagariaPortrait from "./assets/images/prof-rk-nagaria.jpg";
+import profAshishRamanPortrait from "./assets/images/prof-ashish-raman.jpg";
+import drAnkurKumarPortrait from "./assets/images/dr-ankur-kumar.jpg";
+import drAminaGirdherPortrait from "./assets/images/dr-amina-girdher.jpg";
+import drSumonModakPortrait from "./assets/images/dr-sumon-modak.jpg";
+import drVanditaSharmaPortrait from "./assets/images/dr-vandita-sharma.jpg";
+import drAmarNathPortrait from "./assets/images/dr-amar-nath.jpg";
+import drTarunChaudharyPortrait from "./assets/images/dr-tarun-chaudhary.webp";
+import profArunKhoslaPortrait from "./assets/images/prof-arun-khosla.jpg";
+import drBSainiPortrait from "./assets/images/dr-b-s-saini.png";
+import drMamtaKhoslaPortrait from "./assets/images/dr-mamta-khosla.png";
+import drNeetuSoodPortrait from "./assets/images/dr-neetu-sood.png";
+import drNiteshKashyapPortrait from "./assets/images/dr-nitesh-kashyap.png";
+import drPawanKumarVermaPortrait from "./assets/images/dr-pawan-kumar-verma.png";
+import drManjeetSinghPortrait from "./assets/images/dr-manjeet-singh.png";
+import drHemantKumarPortrait from "./assets/images/dr-hemant-kumar.png";
+import drRobinKalyanPortrait from "./assets/images/dr-robin-kalyan.png";
+import drAijazMehdiZaidiPortrait from "./assets/images/dr-aijaz-mehdi-zaidi.png";
+import drRohitSinghPortrait from "./assets/images/dr-rohit-singh.png";
+import drKundanKumarPortrait from "./assets/images/dr-kundan-kumar.png";
+import drBodileRoshanMukindraoPortrait from "./assets/images/dr-bodile-roshan-mukindrao.png";
+import drKappalaVinodKiranPortrait from "./assets/images/dr-kappala-vinod-kiran.png";
+import drPheiroijamPoojaPortrait from "./assets/images/dr-pheiroijam-pooja.png";
+import drSachchidanandPortrait from "./assets/images/dr-sachchidanand.png";
+import drVNarasimhaNayakPortrait from "./assets/images/dr-v-narasimha-nayak.jpg";
+import drChandanKumarSinghPortrait from "./assets/images/dr-chandan-kumar-singh.png";
+import drSukhwinderSinghPortrait from "./assets/images/dr-sukhwinder-singh.png";
+import drNamanGargPortrait from "./assets/images/dr-naman-garg.jpg";
+import drHarimurgunPortrait from "./assets/images/dr-harimurgun.jpg";
+import drShatrughanModiPortrait from "./assets/images/dr-shatrughan-modi.webp";
+import drSahilPortrait from "./assets/images/dr-sahil.webp";
+import drGurpreetKaurPortrait from "./assets/images/dr-gurpreet-kaur.webp";
+import drTanuWadheraPortrait from "./assets/images/dr-tanu-wadhera.webp";
+import drMohitKumarPortrait from "./assets/images/dr-mohit-kumar.png";
+import profBKKanaujiaPortrait from "./assets/images/prof-b-k-kanaujia.jpg";
+import profAnishSachdevaPortrait from "./assets/images/prof-anish-sachdeva.webp";
+import profRohitMehraPortrait from "./assets/images/prof-rohit-mehra.webp";
+import profManishGaurPortrait from "./assets/images/prof-manish-gaur.webp";
+import profSudebDasguptaPortrait from "./assets/images/prof-sudeb-dasgupta.jpg";
 
 function CampusPhoto() {
   return (
@@ -73,17 +113,49 @@ export function AppRoutes() {
   return <SiteLayout />;
 }
 
-const homeCommitteeRoles = [...rosters.leadershipRoles, ...rosters.organizingRoles];
-
-function getCommitteeMemberName(member: string) {
-  const parentheticalStart = member.indexOf(" (");
-  if (parentheticalStart !== -1 && member.endsWith(")")) {
-    return member.slice(0, parentheticalStart);
-  }
-
-  const commaIndex = member.indexOf(",");
-  return commaIndex === -1 ? member : member.slice(0, commaIndex).trimEnd();
-}
+const verifiedCommitteePortraits: Record<string, string> = {
+  "Prof. R. K. Nagaria": profRKNagariaPortrait,
+  "Prof. Ashish Raman": profAshishRamanPortrait,
+  "Dr. Ankur Kumar": drAnkurKumarPortrait,
+  "Dr. Amina Girdher": drAminaGirdherPortrait,
+  "Dr Sumon Modak": drSumonModakPortrait,
+  "Dr. Sumon Modak": drSumonModakPortrait,
+  "Dr. Vandita Sharma": drVanditaSharmaPortrait,
+  "Dr. Amar nath": drAmarNathPortrait,
+  "Dr. Tarun Chaudhary": drTarunChaudharyPortrait,
+  "Prof. Arun Khosla": profArunKhoslaPortrait,
+  "Prof. B. S. Saini": drBSainiPortrait,
+  "Prof. Mamta Khosla": drMamtaKhoslaPortrait,
+  "Dr. Mamta Khosla": drMamtaKhoslaPortrait,
+  "Dr. Neetu Sood": drNeetuSoodPortrait,
+  "Dr. Nitesh Kashyap": drNiteshKashyapPortrait,
+  "Dr. Pawan Kumar Verma": drPawanKumarVermaPortrait,
+  "Dr. Manjeet Singh": drManjeetSinghPortrait,
+  "Dr. Hemant Kumar": drHemantKumarPortrait,
+  "Dr. Robin Kalyan": drRobinKalyanPortrait,
+  "Dr. Aijaz Mehdi Zaidi": drAijazMehdiZaidiPortrait,
+  "Dr. Rohit Singh": drRohitSinghPortrait,
+  "Dr. Kundan Kumar": drKundanKumarPortrait,
+  "Dr. Bodile Roshan Mukindrao": drBodileRoshanMukindraoPortrait,
+  "Dr. Kappala Vinod Kiran": drKappalaVinodKiranPortrait,
+  "Dr. Pheiroijam Pooja": drPheiroijamPoojaPortrait,
+  "Dr. Sachchidanand": drSachchidanandPortrait,
+  "Dr. V. Narasimha Nayak": drVNarasimhaNayakPortrait,
+  "Dr. Chandan Kumar Singh": drChandanKumarSinghPortrait,
+  "Dr. Sukhwinder Singh": drSukhwinderSinghPortrait,
+  "Dr. Naman Garg": drNamanGargPortrait,
+  "Dr. Harimurgun": drHarimurgunPortrait,
+  "Dr. Shatrughan Modi": drShatrughanModiPortrait,
+  "Dr. Sahil": drSahilPortrait,
+  "Dr. Gurpreet Kaur": drGurpreetKaurPortrait,
+  "Dr. Tanu Wadhera": drTanuWadheraPortrait,
+  "Dr. Mohit Kumar": drMohitKumarPortrait,
+  "Prof. B. K. Kanaujia": profBKKanaujiaPortrait,
+  "Prof. Rohit Mehra": profRohitMehraPortrait,
+  "Prof. Anish Sachdeva": profAnishSachdevaPortrait,
+  "Prof. Manish Gaur": profManishGaurPortrait,
+  "Prof. Sudeb Dasgupta": profSudebDasguptaPortrait,
+};
 
 function getMemberInitials(name: string) {
   const words = name.replace(/^(?:Prof\.|Dr\.?)\s+/i, "").trim().split(/\s+/);
@@ -180,7 +252,7 @@ function HomePage() {
             <h2 id="home-committee-title">Organizing Committee</h2>
             <p>Committee roles and names are proposed and subject to confirmation.</p>
           </div>
-          {homeCommitteeRoles.map(({ role, members }, roleIndex) => {
+          {homepageOrganizingCommittee.map(({ role, members }, roleIndex) => {
             const headingId = `home-committee-role-${roleIndex}`;
             return (
               <section
@@ -190,21 +262,30 @@ function HomePage() {
               >
                 <h3 id={headingId}>{role}</h3>
                 <div className="home-committee-grid">
-                  {members.map((member, memberIndex) => {
-                    const name = getCommitteeMemberName(member);
+                  {members.map((name, memberIndex) => {
+                    const portrait = verifiedCommitteePortraits[name];
                     return (
                       <article
                         aria-label={name}
                         className="home-committee-card"
-                        key={`${member}-${memberIndex}`}
+                        key={`${name}-${memberIndex}`}
                       >
-                        <div
-                          aria-label={`Portrait placeholder for ${name}`}
-                          className="home-committee-portrait"
-                          role="img"
-                        >
-                          <span aria-hidden="true">{getMemberInitials(name)}</span>
-                        </div>
+                        {portrait ? (
+                          <img
+                            alt={`Portrait of ${name}`}
+                            className="home-committee-portrait home-committee-portrait-image"
+                            loading="lazy"
+                            src={portrait}
+                          />
+                        ) : (
+                          <div
+                            aria-label={`Portrait placeholder for ${name}`}
+                            className="home-committee-portrait"
+                            role="img"
+                          >
+                            <span aria-hidden="true">{getMemberInitials(name)}</span>
+                          </div>
+                        )}
                         <div className="home-committee-details">
                           <h4>{name}</h4>
                         </div>

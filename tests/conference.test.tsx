@@ -6,6 +6,7 @@ import { MemoryRouter } from "react-router-dom";
 import { AppRoutes } from "../src/App";
 import rosters from "../src/data/proposal-rosters.json";
 import { eceFacultyNames } from "../src/data/ece-faculty";
+import { homepageOrganizingCommittee } from "../src/data/homepage-organizing-committee";
 import {
   conference,
   milestones,
@@ -87,15 +88,70 @@ describe("CIPHER-2028 conference site", () => {
     renderRoute();
 
     const gallery = screen.getByRole("region", { name: "Organizing Committee" });
-    const expectedMemberCount = [...rosters.leadershipRoles, ...rosters.organizingRoles]
+    const expectedMemberCount = homepageOrganizingCommittee
       .reduce((count, role) => count + role.members.length, 0);
 
     expect(within(gallery).getAllByRole("article")).toHaveLength(expectedMemberCount);
-    expect(within(gallery).getByRole("heading", { name: "Chief Patron" })).toBeInTheDocument();
+    expect(
+      within(gallery).getAllByRole("heading", { level: 3 }).slice(0, 3).map((heading) => heading.textContent),
+    ).toEqual(["Chief Patron", "Co-Patron", "Honorary Chair"]);
     expect(within(gallery).getByRole("heading", { name: "General Chair" })).toBeInTheDocument();
-    expect(within(gallery).getByText("Prof. B. K. Kanaujia")).toBeInTheDocument();
-    expect(within(gallery).queryByText("Director, NIT Jalandhar")).not.toBeInTheDocument();
-    expect(within(gallery).getByRole("img", { name: "Portrait placeholder for Prof. B. K. Kanaujia" })).toBeInTheDocument();
+    expect(within(gallery).getByRole("heading", { name: "Contacts" })).toBeInTheDocument();
+    expect(within(gallery).getByText("Dr. Tanu Wadhera")).toBeInTheDocument();
+    expect(within(gallery).getByText("Dr. Amar nath")).toBeInTheDocument();
+    for (const name of [
+      "Prof. B. K. Kanaujia",
+      "Prof. Rohit Mehra",
+      "Prof. Anish Sachdeva",
+      "Prof. Manish Gaur",
+      "Prof. Sudeb Dasgupta",
+    ]) {
+      expect(within(gallery).getByRole("heading", { name })).toBeInTheDocument();
+    }
+    expect(within(gallery).getByRole("img", { name: "Portrait of Prof. R. K. Nagaria" })).toBeInTheDocument();
+    expect(within(gallery).getByRole("img", { name: "Portrait of Prof. Arun Khosla" })).toBeInTheDocument();
+    for (const name of [
+      "Prof. Ashish Raman",
+      "Dr. Ankur Kumar",
+      "Dr. Amina Girdher",
+      "Dr Sumon Modak",
+      "Dr. Vandita Sharma",
+      "Dr. Amar nath",
+      "Dr. Tarun Chaudhary",
+      "Prof. Arun Khosla",
+      "Prof. B. S. Saini",
+      "Prof. Mamta Khosla",
+      "Dr. Neetu Sood",
+      "Dr. Nitesh Kashyap",
+      "Dr. Pawan Kumar Verma",
+      "Dr. Manjeet Singh",
+      "Dr. Hemant Kumar",
+      "Dr. Robin Kalyan",
+      "Dr. Aijaz Mehdi Zaidi",
+      "Dr. Rohit Singh",
+      "Dr. Kundan Kumar",
+      "Dr. Bodile Roshan Mukindrao",
+      "Dr. Kappala Vinod Kiran",
+      "Dr. Pheiroijam Pooja",
+      "Dr. Sachchidanand",
+      "Dr. V. Narasimha Nayak",
+      "Dr. Chandan Kumar Singh",
+      "Dr. Sukhwinder Singh",
+      "Dr. Naman Garg",
+      "Dr. Harimurgun",
+      "Dr. Shatrughan Modi",
+      "Dr. Sahil",
+      "Dr. Gurpreet Kaur",
+      "Dr. Tanu Wadhera",
+      "Dr. Mohit Kumar",
+      "Prof. B. K. Kanaujia",
+      "Prof. Rohit Mehra",
+      "Prof. Anish Sachdeva",
+      "Prof. Manish Gaur",
+      "Prof. Sudeb Dasgupta",
+    ]) {
+      expect(within(gallery).getAllByRole("img", { name: `Portrait of ${name}` }).length).toBeGreaterThan(0);
+    }
   });
 
   it("serves direct route entry and presents the submission portal placeholder without a fabricated URL", () => {
