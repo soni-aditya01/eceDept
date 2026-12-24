@@ -2140,6 +2140,128 @@ tbody tr:nth-child(even) {
   line-height: 1.45;
 }
 
+.registration-page {
+  width: min(100% - 40px, 1440px);
+  margin: 0 auto;
+  padding: 1.5rem 0 3rem;
+  color: #111;
+}
+
+.registration-page-heading {
+  margin: 0 auto 1rem;
+  text-align: center;
+}
+
+.registration-page-heading h1 {
+  margin-bottom: 0.35rem;
+  color: #111;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.registration-page-heading p {
+  margin-bottom: 0;
+  color: #505050;
+  font-size: 0.95rem;
+}
+
+.registration-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.registration-fee-table {
+  min-width: 860px;
+  border: 1px solid #d5d9df;
+  border-collapse: collapse;
+  background: #fff;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 1rem;
+}
+
+.registration-fee-table caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.registration-fee-table th,
+.registration-fee-table td {
+  padding: 0.9rem 1rem;
+  border: 1px solid #d5d9df;
+  color: #111;
+  font-size: 1rem;
+  vertical-align: middle;
+}
+
+.registration-fee-table .fee-member-headings th {
+  height: 60px;
+  background: #e4e6ea;
+  text-align: center;
+}
+
+.registration-fee-table .fee-region-headings th {
+  height: 60px;
+  background: #f2f3f5;
+  text-align: center;
+}
+
+.registration-fee-table tbody th {
+  font-weight: 400;
+  text-align: left;
+}
+
+.registration-fee-table tbody td {
+  text-align: center;
+}
+
+.registration-fee-table .fee-serial {
+  width: 8%;
+}
+
+.registration-fee-table tbody th {
+  width: 29%;
+}
+
+.registration-payment {
+  margin-top: 2rem;
+}
+
+.registration-payment h2,
+.registration-dates h2 {
+  margin-bottom: 1rem;
+  color: #111;
+  font-size: 1.35rem;
+  text-align: center;
+}
+
+.registration-payment p {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 1rem;
+  border: 1px solid #d5d9df;
+  background: #fff;
+  color: #505050;
+  text-align: center;
+}
+
+.registration-dates {
+  margin-top: 2.5rem;
+}
+
+.registration-dates .table-scroll {
+  border-radius: 0;
+}
+
+.registration-dates .small-note {
+  color: #505050;
+}
+
 @media (max-width: 720px) {
   .page-intro {
     padding: 1.25rem;
@@ -2159,7 +2281,399 @@ tbody tr:nth-child(even) {
     padding: 0.85rem;
   }
 
+  .registration-page {
+    width: min(100% - 24px, 1440px);
+    padding-top: 1rem;
+  }
+
+  .registration-page-heading h1 {
+    font-size: 1.15rem;
+  }
+
+}
+
+.cfp-page {
+  width: 100%;
+  background: #d3d5d9;
+  color: #23354b;
+}
+
+.cfp-overview {
+  display: grid;
+  padding: clamp(2rem, 5vw, 4rem) max(24px, calc((100% - 1280px) / 2));
+  align-items: center;
+  grid-template-columns: minmax(0, 1.1fr) minmax(340px, 0.9fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  background: #e4e4e7;
+}
+
+.cfp-overview-copy h1 {
+  margin-bottom: 1rem;
+  color: #1d3148;
+  font-size: 1.7rem;
+  text-align: center;
+}
+
+.cfp-overview-copy p {
+  margin: 0;
+  color: #111;
+  font-size: 1.08rem;
+  line-height: 1.65;
+  text-align: justify;
+}
+
+.cfp-overview-photo,
+.cfp-track-photo {
+  margin: 0;
+}
+
+.cfp-overview-photo img,
+.cfp-track-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.65;
+  border: 4px solid #fff;
+  border-radius: 6px;
+  object-fit: cover;
+  box-shadow: 0 3px 12px rgb(22 37 53 / 16%);
+}
+
+.cfp-overview-photo figcaption,
+.cfp-track-photo figcaption {
+  margin-top: 0.4rem;
+  color: #49596d;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.cfp-track {
+  padding: 2.5rem max(24px, calc((100% - 1280px) / 2));
+  border-top: 1px solid #c4c8ce;
+  background: #d3d5d9;
+}
+
+.cfp-track h2 {
+  margin-bottom: 1.5rem;
+  color: #24374f;
+  font-size: 1.55rem;
+  text-align: center;
+}
+
+.cfp-track-body {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+.cfp-track.is-reversed .cfp-track-copy {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.cfp-track.is-reversed .cfp-track-photo {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.cfp-track-chairs {
+  margin-bottom: 1.2rem;
+  color: #34445a;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.cfp-track-chairs strong {
+  color: #25364c;
+}
+
+.cfp-track-copy h3 {
+  margin-bottom: 0.5rem;
+  color: #25364c;
+  font-size: 1.1rem;
+}
+
+.cfp-track-copy ul {
+  margin: 0;
+  padding-left: 1.5rem;
+  color: #49596d;
+  font-size: 1rem;
+}
+
+.cfp-track-copy li {
+  margin-block: 0.4rem;
+  padding-left: 0.2rem;
+  line-height: 1.45;
+}
+
+.cfp-dates {
+  padding: 2rem max(24px, calc((100% - 1280px) / 2)) 3rem;
+  border-top: 1px solid #c4c8ce;
+  background: #e4e4e7;
+}
+
+.cfp-dates-heading {
+  display: flex;
+  margin-bottom: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.cfp-dates-heading h2 {
+  margin: 0;
+  color: #24374f;
+  font-size: 1.45rem;
+}
+
+.cfp-dates-heading .status-note {
+  margin: 0;
+}
+
+@media (max-width: 800px) {
+  .cfp-overview,
+  .cfp-track-body {
+    grid-template-columns: 1fr;
+  }
+
+  .cfp-overview {
+    padding: 2rem 1.25rem;
+  }
+
+  .cfp-overview-copy p {
+    font-size: 1rem;
+  }
+
+  .cfp-track {
+    padding: 2rem 1.25rem;
+  }
+
+  .cfp-track-body {
+    gap: 1.4rem;
+  }
+
+  .cfp-track.is-reversed .cfp-track-copy,
+  .cfp-track.is-reversed .cfp-track-photo {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .cfp-track-photo {
+    grid-row: 2;
+  }
+
+  .cfp-dates {
+    padding: 1.5rem 1.25rem 2rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .cfp-track h2 {
+    font-size: 1.3rem;
+  }
+
+  .cfp-dates-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
   .committee-member-list li {
     font-size: 0.95rem;
+  }
+}
+
+.home-committee {
+  width: 100%;
+  max-width: none;
+  padding: 4.5rem max(24px, calc((100% - 1180px) / 2));
+  background: #f5f6f7;
+  font-family: "Times New Roman", Times, serif;
+}
+
+.home-committee-inner {
+  max-width: 1180px;
+  margin-inline: auto;
+}
+
+.home-committee-heading {
+  max-width: 780px;
+  margin: 0 auto 2.5rem;
+  text-align: center;
+}
+
+.home-committee-heading h2 {
+  margin-bottom: 0.5rem;
+  color: #26384d;
+  font-size: clamp(1.7rem, 3vw, 2.25rem);
+}
+
+.home-committee-heading > p:last-child {
+  color: var(--muted);
+}
+
+.home-committee-group {
+  margin-top: 2.75rem;
+}
+
+.home-committee-group h3 {
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid #cfd6dd;
+  color: #14733a;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.home-committee-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.home-committee-card {
+  overflow: hidden;
+  border: 1px solid #dfe3e8;
+  border-radius: 4px;
+  background: #fff;
+  text-align: center;
+}
+
+.home-committee-portrait {
+  display: grid;
+  min-height: 150px;
+  aspect-ratio: 4 / 3;
+  place-items: center;
+  background: #e7ebef;
+  color: #627285;
+}
+
+.home-committee-portrait span {
+  font-size: 2.7rem;
+  font-weight: 700;
+}
+
+.home-committee-details {
+  padding: 0.9rem 0.8rem 1rem;
+}
+
+.home-committee-details h4 {
+  margin: 0;
+  color: #26384d;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.ece-faculties {
+  padding-top: 2rem;
+}
+
+.ece-faculties h1 {
+  margin-bottom: 1.75rem;
+  color: #14733a;
+  font-size: 1.55rem;
+  text-align: center;
+}
+
+.ece-faculties ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem 1rem;
+  list-style: none;
+}
+
+.ece-faculties li {
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #dfe3e8;
+  border-radius: 4px;
+  background: #fff;
+  color: #26384d;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.cfp-department {
+  padding: 2.5rem max(24px, calc((100% - 1280px) / 2));
+  border-top: 1px solid #c4c8ce;
+  background: #f5f6f7;
+}
+
+.cfp-department h2 {
+  margin-bottom: 1.5rem;
+  color: #24374f;
+  font-size: 1.45rem;
+  text-align: center;
+}
+
+.cfp-department-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.cfp-department-grid figure {
+  margin: 0;
+}
+
+.cfp-department-grid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.65;
+  border: 4px solid #fff;
+  border-radius: 6px;
+  object-fit: cover;
+  box-shadow: 0 3px 12px rgb(22 37 53 / 16%);
+}
+
+.cfp-department-grid figcaption {
+  margin-top: 0.4rem;
+  color: #49596d;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .home-committee-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ece-faculties ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .home-committee {
+    padding: 3rem 1rem;
+  }
+
+  .home-committee-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+  }
+
+  .home-committee-portrait {
+    min-height: 120px;
+  }
+
+  .home-committee-details {
+    padding-inline: 0.55rem;
+  }
+
+  .ece-faculties ul,
+  .cfp-department-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cfp-department {
+    padding: 2rem 1rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .home-committee-grid {
+    grid-template-columns: 1fr;
   }
 }

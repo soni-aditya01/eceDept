@@ -15,8 +15,11 @@ import { PageIntro } from "./components/PageIntro";
 import { ResponsiveTable } from "./components/ResponsiveTable";
 import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
+import { eceFacultyNames } from "./data/ece-faculty";
 import nitjGate from "./assets/images/nitj-gate.jpeg";
 import nitjCampus from "./assets/images/nitj-campus.png";
+import nitjEceBuilding from "./assets/images/nitj-ece-building.jpg";
+import nitjEceDepartment from "./assets/images/nitj-ece-department.jpg";
 
 function CampusPhoto() {
   return (
@@ -68,6 +71,23 @@ function SiteLayout() {
 
 export function AppRoutes() {
   return <SiteLayout />;
+}
+
+const homeCommitteeRoles = [...rosters.leadershipRoles, ...rosters.organizingRoles];
+
+function getCommitteeMemberName(member: string) {
+  const parentheticalStart = member.indexOf(" (");
+  if (parentheticalStart !== -1 && member.endsWith(")")) {
+    return member.slice(0, parentheticalStart);
+  }
+
+  const commaIndex = member.indexOf(",");
+  return commaIndex === -1 ? member : member.slice(0, commaIndex).trimEnd();
+}
+
+function getMemberInitials(name: string) {
+  const words = name.replace(/^(?:Prof\.|Dr\.?)\s+/i, "").trim().split(/\s+/);
+  return `${words[0]?.[0] ?? ""}${words[words.length - 1]?.[0] ?? ""}`.toUpperCase();
 }
 
 function HomePage() {
@@ -152,6 +172,51 @@ function HomePage() {
           <Link className="text-link" to="/about">About the conference <span aria-hidden="true">→</span></Link>
         </div>
       </section>
+
+      <section className="home-committee section-block" aria-labelledby="home-committee-title">
+        <div className="home-committee-inner">
+          <div className="home-committee-heading">
+            <p className="eyebrow">Proposed committee</p>
+            <h2 id="home-committee-title">Organizing Committee</h2>
+            <p>Committee roles and names are proposed and subject to confirmation.</p>
+          </div>
+          {homeCommitteeRoles.map(({ role, members }, roleIndex) => {
+            const headingId = `home-committee-role-${roleIndex}`;
+            return (
+              <section
+                aria-labelledby={headingId}
+                className="home-committee-group"
+                key={role}
+              >
+                <h3 id={headingId}>{role}</h3>
+                <div className="home-committee-grid">
+                  {members.map((member, memberIndex) => {
+                    const name = getCommitteeMemberName(member);
+                    return (
+                      <article
+                        aria-label={name}
+                        className="home-committee-card"
+                        key={`${member}-${memberIndex}`}
+                      >
+                        <div
+                          aria-label={`Portrait placeholder for ${name}`}
+                          className="home-committee-portrait"
+                          role="img"
+                        >
+                          <span aria-hidden="true">{getMemberInitials(name)}</span>
+                        </div>
+                        <div className="home-committee-details">
+                          <h4>{name}</h4>
+                        </div>
+                      </article>
+                    );
+                  })}
+                </div>
+              </section>
+            );
+          })}
+        </div>
+      </section>
     </>
   );
 }
@@ -207,36 +272,76 @@ function AboutPage() {
 }
 
 function CallForPapersPage() {
+  const proposalOverview =
+    "The Second International Conference on “International Conference on Intelligent Processing, Hardware, Electronics, and Radio Systems (CIPHER-2028)” serves as a premier international forum for presenting state-of-the-art research, technological innovations, and emerging trends in intelligent processing, advanced hardware, electronics, and radio systems. The conference focuses on cutting-edge areas such as Artificial Intelligence and Machine Learning, VLSI and Semiconductor Technologies, Analog and Mixed-Signal Integrated Circuits, Advanced Communication Systems, RF and Microwave Engineering, Antenna Technologies, 5G/6G Communication, Embedded Systems, Internet of Things (IoT), and Cyber-Physical Systems. By bringing together experts from academia, research organizations, and industry across the globe, CIPHER-2028 aims to foster knowledge exchange, interdisciplinary collaboration, and technological innovation to address contemporary and future challenges in intelligent computing, electronic hardware, and next-generation communication systems.";
+
   return (
-    <>
-      <PageIntro
-        eyebrow="Research themes · proposed timeline"
-        title="Call for Papers"
-        description="CIPHER-2028 invites contributions across five proposed tracks. The track subjects below follow the conference proposal."
-      />
-      <section className="section-block" aria-labelledby="tracks-heading">
-        <div className="section-heading compact-heading">
-          <div><p className="eyebrow">Five research tracks</p><h2 id="tracks-heading">Topics of interest</h2></div>
-          <Badge appearance="tint" color="success">Proposal content</Badge>
+    <div className="cfp-page">
+      <section className="cfp-overview" aria-labelledby="cfp-title">
+        <div className="cfp-overview-copy">
+          <h1 id="cfp-title">Call for Papers</h1>
+          <p>{proposalOverview}</p>
         </div>
-        <div className="track-list">
-          {tracks.map((track, index) => (
-            <Card className="track-card" key={track.title}>
-              <div className="track-number">{String(index + 1).padStart(2, "0")}</div>
-              <div className="track-copy">
-                <h3>{track.title}</h3>
-                <p className="track-chairs"><strong>Proposed track chairs:</strong> {track.chairs.join("; ")}</p>
-                <ul className="topic-list">
+        <figure className="cfp-overview-photo">
+          <img
+            alt="Campus grounds and academic building at NIT Jalandhar"
+            src={nitjCampus}
+          />
+          <figcaption>Dr. B. R. Ambedkar National Institute of Technology, Jalandhar</figcaption>
+        </figure>
+      </section>
+
+      <section className="cfp-department" aria-labelledby="cfp-department-title">
+        <h2 id="cfp-department-title">NIT Jalandhar ECE Department</h2>
+        <div className="cfp-department-grid">
+          <figure>
+            <img
+              alt="Electronics and Communication Engineering Department building at NIT Jalandhar"
+              loading="lazy"
+              src={nitjEceBuilding}
+            />
+            <figcaption>Department of Electronics and Communication Engineering</figcaption>
+          </figure>
+          <figure>
+            <img
+              alt="ECE department academic building and courtyard at NIT Jalandhar"
+              loading="lazy"
+              src={nitjEceDepartment}
+            />
+            <figcaption>Dr. B. R. Ambedkar National Institute of Technology, Jalandhar</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section className="cfp-tracks" aria-label="Conference tracks and topics">
+        {tracks.map((track, index) => (
+          <article className={`cfp-track${index % 2 === 1 ? " is-reversed" : ""}`} key={track.title}>
+            <h2>Track {String(index + 1).padStart(2, "0")}: {track.title}</h2>
+            <div className="cfp-track-body">
+              <div className="cfp-track-copy">
+                <p className="cfp-track-chairs"><strong>Track Chairs:</strong> {track.chairs.join("; ")}</p>
+                <h3>Topics</h3>
+                <ul>
                   {track.topics.map((topic) => <li key={topic}>{topic}</li>)}
                 </ul>
               </div>
-            </Card>
-          ))}
-        </div>
+              <figure className="cfp-track-photo">
+                <img
+                  alt={index % 2 === 0
+                    ? "Campus grounds and academic building at NIT Jalandhar"
+                    : "Main entrance gate of NIT Jalandhar"}
+                  loading="lazy"
+                  src={index % 2 === 0 ? nitjCampus : nitjGate}
+                />
+                <figcaption>NIT Jalandhar campus</figcaption>
+              </figure>
+            </div>
+          </article>
+        ))}
       </section>
-      <section className="section-block shaded-section" aria-labelledby="cfp-dates-heading">
-        <div className="section-heading compact-heading">
-          <div><p className="eyebrow">2027–2028</p><h2 id="cfp-dates-heading">Proposed important dates</h2></div>
+      <section className="cfp-dates" aria-labelledby="cfp-dates-heading">
+        <div className="cfp-dates-heading">
+          <h2 id="cfp-dates-heading">Proposed Important Dates</h2>
           <StatusNote>All milestones are tentative.</StatusNote>
         </div>
         <ResponsiveTable
@@ -245,7 +350,7 @@ function CallForPapersPage() {
           rows={milestones.map(({ name, date }) => [name, date, "Tentative"])}
         />
       </section>
-    </>
+    </div>
   );
 }
 
@@ -275,42 +380,54 @@ function PaperSubmissionPage() {
 
 function RegistrationPage() {
   return (
-    <>
-      <PageIntro
-        eyebrow="Participation information"
-        title="Registration"
-        description="Proposed registration fees and important dates from the conference proposal."
-      />
-      <section className="section-block" aria-labelledby="fee-title">
-        <div className="section-heading compact-heading">
-          <div><p className="eyebrow">Fee schedule</p><h2 id="fee-title">Proposed registration fees</h2></div>
-          <Badge appearance="tint" color="warning">Tentative</Badge>
-        </div>
-        <StatusNote>All fee amounts are tentative and require organizer confirmation.</StatusNote>
-        <ResponsiveTable
-          caption="Tentative registration fees listed in the proposal"
-          className="fees-table"
-          headers={[
-            "Participant type",
-            "India · IEEE author",
-            "India · non-IEEE author",
-            "International · IEEE author",
-            "International · non-IEEE author",
-          ]}
-          rows={registrationFees.map((fee) => [
-            fee.category,
-            fee.indiaIEEE,
-            fee.indiaNonIEEE,
-            fee.internationalIEEE,
-            fee.internationalNonIEEE,
-          ])}
-        />
+    <div className="registration-page">
+      <header className="registration-page-heading">
+        <h1 id="fee-title">The registration fees for National/International Authors/Participants are as follows:</h1>
+        <p>Proposed fees are tentative and require organizer confirmation.</p>
+      </header>
+      <div className="registration-table-scroll">
+        <table className="registration-fee-table">
+          <caption>Tentative registration fees listed in the conference proposal</caption>
+          <thead>
+            <tr className="fee-member-headings">
+              <th aria-hidden="true"></th>
+              <th aria-hidden="true"></th>
+              <th id="member-ieee">IEEE Member</th>
+              <th id="member-non-ieee">Non-IEEE Member</th>
+              <th id="member-international-ieee">IEEE Member</th>
+              <th id="member-international-non-ieee">Non-IEEE Member</th>
+            </tr>
+            <tr className="fee-region-headings">
+              <th scope="col">Sr. No.</th>
+              <th scope="col">Registration Type</th>
+              <th headers="member-ieee" scope="col">National</th>
+              <th headers="member-non-ieee" scope="col">National</th>
+              <th headers="member-international-ieee" scope="col">International</th>
+              <th headers="member-international-non-ieee" scope="col">International</th>
+            </tr>
+          </thead>
+          <tbody>
+            {registrationFees.map((fee, index) => (
+              <tr key={fee.category}>
+                <td className="fee-serial">{index + 1}</td>
+                <th scope="row">{fee.category}</th>
+                <td>{fee.indiaIEEE}</td>
+                <td>{fee.indiaNonIEEE}</td>
+                <td>{fee.internationalIEEE}</td>
+                <td>{fee.internationalNonIEEE}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <section className="registration-payment" aria-labelledby="payment-title">
+        <h2 id="payment-title">Payment Details</h2>
+        <p>Payment instructions and the registration portal will be added when confirmed by the organizers.</p>
       </section>
-      <section className="section-block shaded-section" aria-labelledby="registration-dates">
-        <div className="section-heading compact-heading">
-          <div><p className="eyebrow">Proposed schedule</p><h2 id="registration-dates">Registration milestones</h2></div>
-          <StatusNote>Dates are tentative.</StatusNote>
-        </div>
+
+      <section className="registration-dates" aria-labelledby="registration-dates-title">
+        <h2 id="registration-dates-title">Important Dates</h2>
         <ResponsiveTable
           caption="Tentative conference milestones"
           headers={["Milestone", "Proposed date", "Status"]}
@@ -318,15 +435,10 @@ function RegistrationPage() {
         />
         <p className="small-note">
           The proposal spells the regular-registration month “Fab’28”; February
-          is shown provisionally, as in the approved plan, and needs organizer
-          confirmation.
+          is shown provisionally and needs organizer confirmation.
         </p>
-        <div className="section-action">
-          <p>Payment instructions and the registration portal have not been confirmed.</p>
-          <Button appearance="primary" as="a" href="/contact">Contact the organizers</Button>
-        </div>
       </section>
-    </>
+    </div>
   );
 }
 
@@ -405,27 +517,12 @@ function AdvisoryCommitteePage() {
 
 function OrganizingCommitteePage() {
   return (
-    <>
-      <CommitteePageTitle
-        title="Organizing Committee"
-        description="Proposed leadership and organizing roles for CIPHER-2028."
-      />
-      <section className="section-block committee-disclosure">
-        <StatusNote>Organizing roles, names, and affiliations are tentative.</StatusNote>
-        <div className="role-grid">
-          {[...rosters.leadershipRoles, ...rosters.organizingRoles].map(({ role, members }) => (
-            <article className="role-card" key={role}>
-              <h2>{role}</h2>
-              <ul>
-                {members.map((member, index) => (
-                  <li key={`${role}-${index}`}>{member}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-      </section>
-    </>
+    <section className="section-block ece-faculties" aria-labelledby="ece-faculties-title">
+      <h1 id="ece-faculties-title">NIT J ECE Department Faculties</h1>
+      <ul>
+        {eceFacultyNames.map((name) => <li key={name}>{name}</li>)}
+      </ul>
+    </section>
   );
 }
 

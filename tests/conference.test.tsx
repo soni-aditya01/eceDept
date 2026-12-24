@@ -5,6 +5,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { MemoryRouter } from "react-router-dom";
 import { AppRoutes } from "../src/App";
 import rosters from "../src/data/proposal-rosters.json";
+import { eceFacultyNames } from "../src/data/ece-faculty";
 import {
   conference,
   milestones,
@@ -82,6 +83,21 @@ describe("CIPHER-2028 conference site", () => {
     expect(screen.getByRole("img", { name: "Campus grounds and academic building at NIT Jalandhar" })).toBeInTheDocument();
   });
 
+  it("shows all proposed committee members in the bottom-of-home portrait gallery", () => {
+    renderRoute();
+
+    const gallery = screen.getByRole("region", { name: "Organizing Committee" });
+    const expectedMemberCount = [...rosters.leadershipRoles, ...rosters.organizingRoles]
+      .reduce((count, role) => count + role.members.length, 0);
+
+    expect(within(gallery).getAllByRole("article")).toHaveLength(expectedMemberCount);
+    expect(within(gallery).getByRole("heading", { name: "Chief Patron" })).toBeInTheDocument();
+    expect(within(gallery).getByRole("heading", { name: "General Chair" })).toBeInTheDocument();
+    expect(within(gallery).getByText("Prof. B. K. Kanaujia")).toBeInTheDocument();
+    expect(within(gallery).queryByText("Director, NIT Jalandhar")).not.toBeInTheDocument();
+    expect(within(gallery).getByRole("img", { name: "Portrait placeholder for Prof. B. K. Kanaujia" })).toBeInTheDocument();
+  });
+
   it("serves direct route entry and presents the submission portal placeholder without a fabricated URL", () => {
     renderRoute("/paper-submission");
 
@@ -96,12 +112,16 @@ describe("CIPHER-2028 conference site", () => {
     expect(screen.getByRole("heading", { name: "Call for Papers" })).toBeInTheDocument();
     expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(tracks.length);
     for (const track of tracks) {
-      expect(screen.getByRole("heading", { name: track.title })).toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: new RegExp(track.title) })).toBeInTheDocument();
       expect(screen.getByText(track.chairs.join("; "))).toBeInTheDocument();
       for (const topic of track.topics) {
         expect(screen.getByText(topic)).toBeInTheDocument();
       }
     }
+    expect(screen.getAllByRole("img", { name: /NIT Jalandhar/ })).toHaveLength(tracks.length + 3);
+    expect(screen.getByRole("heading", { name: "NIT Jalandhar ECE Department" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Electronics and Communication Engineering Department building at NIT Jalandhar" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "ECE department academic building and courtyard at NIT Jalandhar" })).toBeInTheDocument();
     expect(screen.getByText("All milestones are tentative.")).toBeInTheDocument();
     expect(screen.getByText("31 October 2027")).toBeInTheDocument();
   });
@@ -117,11 +137,15 @@ describe("CIPHER-2028 conference site", () => {
     }
   });
 
-  it("shows the proposed organizing roles on their own page", () => {
+  it("shows only the supplied NITJ ECE faculty names on the organizing page", () => {
     renderRoute("/committees/organizing");
 
-    expect(screen.getByText("Chief Patron")).toBeInTheDocument();
-    expect(screen.getByText("Prof. B. K. Kanaujia (Director, NIT Jalandhar)")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "NIT J ECE Department Faculties" })).toBeInTheDocument();
+    expect(screen.getAllByRole("listitem")).toHaveLength(eceFacultyNames.length);
+    for (const name of eceFacultyNames) {
+      expect(screen.getByText(name)).toBeInTheDocument();
+    }
+    expect(screen.queryByText("ramana@nitj.ac.in")).not.toBeInTheDocument();
   });
 
   it("shows the full technical program roster on its own page", () => {
@@ -139,8 +163,12 @@ describe("CIPHER-2028 conference site", () => {
   it("shows proposal fees, dates, and tentative labels on registration", () => {
     renderRoute("/registration");
 
-    expect(screen.getByRole("heading", { name: "Proposed registration fees" })).toBeInTheDocument();
-    expect(screen.getByText("All fee amounts are tentative and require organizer confirmation.")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /registration fees for National\/International Authors\/Participants/i })).toBeInTheDocument();
+    expect(screen.getByText("Proposed fees are tentative and require organizer confirmation.")).toBeInTheDocument();
+    const feeTable = screen.getByRole("table", { name: "Tentative registration fees listed in the conference proposal" });
+    expect(within(feeTable).getAllByRole("row")).toHaveLength(registrationFees.length + 2);
+    expect(screen.getByRole("heading", { name: "Payment Details" })).toBeInTheDocument();
+    expect(screen.getByText(/payment instructions and the registration portal will be added when confirmed/i)).toBeInTheDocument();
     expect(screen.getByText(/proposal spells the regular-registration month “Fab’28”/i)).toBeInTheDocument();
     for (const fee of registrationFees) {
       expect(screen.getByText(fee.category)).toBeInTheDocument();
