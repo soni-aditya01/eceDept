@@ -99,6 +99,8 @@ describe("CIPHER-2028 conference site", () => {
     expect(within(gallery).getByRole("heading", { name: "Contacts" })).toBeInTheDocument();
     expect(within(gallery).getByText("Dr. Tanu Wadhera")).toBeInTheDocument();
     expect(within(gallery).getByText("Dr. Amar nath")).toBeInTheDocument();
+    expect(within(gallery).getByText("Director, NIT Jalandhar")).toBeInTheDocument();
+    expect(within(gallery).getByText("MNNIT Allahabad")).toBeInTheDocument();
     for (const name of [
       "Prof. B. K. Kanaujia",
       "Prof. Rohit Mehra",
@@ -162,7 +164,7 @@ describe("CIPHER-2028 conference site", () => {
     expect(screen.queryByRole("link", { name: /submission portal/i })).not.toBeInTheDocument();
   });
 
-  it("shows all five tracks, proposal topics, chairs, and tentative milestone disclosure", () => {
+  it("shows all five tracks, proposal topics, chairs, and track images", () => {
     renderRoute("/call-for-papers");
 
     expect(screen.getByRole("heading", { name: "Call for Papers" })).toBeInTheDocument();
@@ -174,12 +176,16 @@ describe("CIPHER-2028 conference site", () => {
         expect(screen.getByText(topic)).toBeInTheDocument();
       }
     }
-    expect(screen.getAllByRole("img", { name: /NIT Jalandhar/ })).toHaveLength(tracks.length + 3);
+    expect(screen.getAllByRole("img", { name: /NIT Jalandhar/ })).toHaveLength(3);
     expect(screen.getByRole("heading", { name: "NIT Jalandhar ECE Department" })).toBeInTheDocument();
     expect(screen.getByRole("img", { name: "Electronics and Communication Engineering Department building at NIT Jalandhar" })).toBeInTheDocument();
     expect(screen.getByRole("img", { name: "ECE department academic building and courtyard at NIT Jalandhar" })).toBeInTheDocument();
-    expect(screen.getByText("All milestones are tentative.")).toBeInTheDocument();
-    expect(screen.getByText("31 October 2027")).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Proposed Important Dates" })).not.toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Artificial intelligence, computing and emerging technology illustration" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "VLSI semiconductor and electronic circuit board illustration" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Microwave, RF, antenna and circuit design illustration" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Robotics, embedded systems and intelligent automation illustration" })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Biomedical electronics and sustainable technology illustration" })).toBeInTheDocument();
   });
 
   it("shows proposed organizing roles and tentative speakers", () => {
@@ -255,5 +261,9 @@ describe("CIPHER-2028 conference site", () => {
     expect(screen.getByRole("link", { name: "ramana@nitj.ac.in" })).toHaveAttribute("href", "mailto:ramana@nitj.ac.in");
     expect(screen.getByRole("link", { name: "ankurkumar@nitj.ac.in" })).toHaveAttribute("href", "mailto:ankurkumar@nitj.ac.in");
     expect(screen.getByRole("img", { name: "Campus grounds and academic building at NIT Jalandhar" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Open NIT Jalandhar location on Google Maps" })).toHaveAttribute(
+      "href",
+      "https://www.google.com/maps/search/?api=1&query=Dr.+B.+R.+Ambedkar+National+Institute+of+Technology+Jalandhar",
+    );
   });
 });

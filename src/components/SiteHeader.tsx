@@ -2,6 +2,8 @@ import { Button } from "@fluentui/react-components";
 import { DismissRegular, NavigationRegular } from "@fluentui/react-icons";
 import { NavLink } from "react-router-dom";
 import { useState } from "react";
+import cipherLogo from "../assets/images/cipher-logo.png";
+import nitjLogo from "../assets/images/nitj-logo.png";
 
 const navigationBeforeCommittee = [
   { label: "Home", to: "/" },
@@ -40,10 +42,17 @@ export function SiteHeader() {
           onClick={closeMenus}
           to="/"
         >
-          <span className="brand-mark" aria-hidden="true">CIPHER <span>2028</span></span>
+          <img
+            alt="CIPHER-2028"
+            className="brand-cipher-logo"
+            src={cipherLogo}
+          />
           <span>
             <strong>2nd International Conference</strong>
-            <small>NIT Jalandhar</small>
+            <small className="brand-institution">
+              <img alt="" aria-hidden="true" src={nitjLogo} />
+              <span>NIT Jalandhar</span>
+            </small>
           </span>
         </NavLink>
 

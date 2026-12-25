@@ -13,7 +13,6 @@ import {
 } from "./data/conference";
 import { PageIntro } from "./components/PageIntro";
 import { ResponsiveTable } from "./components/ResponsiveTable";
-import { SiteFooter } from "./components/SiteFooter";
 import { SiteHeader } from "./components/SiteHeader";
 import { eceFacultyNames } from "./data/ece-faculty";
 import { homepageOrganizingCommittee } from "./data/homepage-organizing-committee";
@@ -21,6 +20,12 @@ import nitjGate from "./assets/images/nitj-gate.jpeg";
 import nitjCampus from "./assets/images/nitj-campus.png";
 import nitjEceBuilding from "./assets/images/nitj-ece-building.jpg";
 import nitjEceDepartment from "./assets/images/nitj-ece-department.jpg";
+import track1Ai from "./assets/images/track-1-ai.png";
+import track2Vlsi from "./assets/images/track-2-vlsi.png";
+import track3Rf from "./assets/images/track-3-rf.png";
+import track4Robotics from "./assets/images/track-4-robotics.png";
+import track5Biomedical from "./assets/images/track-5-biomedical.png";
+import nitjLogo from "./assets/images/nitj-logo.png";
 import profRKNagariaPortrait from "./assets/images/prof-rk-nagaria.jpg";
 import profAshishRamanPortrait from "./assets/images/prof-ashish-raman.jpg";
 import drAnkurKumarPortrait from "./assets/images/dr-ankur-kumar.jpg";
@@ -30,11 +35,14 @@ import drVanditaSharmaPortrait from "./assets/images/dr-vandita-sharma.jpg";
 import drAmarNathPortrait from "./assets/images/dr-amar-nath.jpg";
 import drTarunChaudharyPortrait from "./assets/images/dr-tarun-chaudhary.webp";
 import profArunKhoslaPortrait from "./assets/images/prof-arun-khosla.jpg";
-import drBSainiPortrait from "./assets/images/dr-b-s-saini.png";
-import drMamtaKhoslaPortrait from "./assets/images/dr-mamta-khosla.png";
+import drBSainiPortrait from "./assets/images/dr-b-s-saini.jpg";
+import drMamtaKhoslaPortrait from "./assets/images/dr-mamta-khosla.jpg";
+import drMohitDuaPortrait from "./assets/images/dr-mohit-dua.png";
+import drMrityunjaySinghPortrait from "./assets/images/dr-mrityunjay-singh.png";
 import drNeetuSoodPortrait from "./assets/images/dr-neetu-sood.png";
 import drNiteshKashyapPortrait from "./assets/images/dr-nitesh-kashyap.png";
 import drPawanKumarVermaPortrait from "./assets/images/dr-pawan-kumar-verma.png";
+import drPankajVermaPortrait from "./assets/images/dr-pankaj-verma.png";
 import drManjeetSinghPortrait from "./assets/images/dr-manjeet-singh.png";
 import drHemantKumarPortrait from "./assets/images/dr-hemant-kumar.png";
 import drRobinKalyanPortrait from "./assets/images/dr-robin-kalyan.png";
@@ -61,15 +69,42 @@ import profRohitMehraPortrait from "./assets/images/prof-rohit-mehra.webp";
 import profManishGaurPortrait from "./assets/images/prof-manish-gaur.webp";
 import profSudebDasguptaPortrait from "./assets/images/prof-sudeb-dasgupta.jpg";
 
-function CampusPhoto() {
+function CampusPhoto({ locationHref }: { locationHref?: string } = {}) {
   return (
     <figure className="campus-photo">
-      <img
-        alt="Campus grounds and academic building at NIT Jalandhar"
-        loading="lazy"
-        src={nitjCampus}
-      />
-      <figcaption>Dr. B. R. Ambedkar National Institute of Technology, Jalandhar</figcaption>
+      {locationHref ? (
+        <a
+          aria-label="Open NIT Jalandhar location on Google Maps"
+          href={locationHref}
+          rel="noreferrer"
+          target="_blank"
+        >
+          <img
+            alt="Campus grounds and academic building at NIT Jalandhar"
+            loading="lazy"
+            src={nitjCampus}
+          />
+        </a>
+      ) : (
+        <img
+          alt="Campus grounds and academic building at NIT Jalandhar"
+          loading="lazy"
+          src={nitjCampus}
+        />
+      )}
+      <figcaption>
+        {locationHref ? (
+          <a
+            href={locationHref}
+            rel="noreferrer"
+            target="_blank"
+          >
+            Dr. B. R. Ambedkar National Institute of Technology, Jalandhar
+          </a>
+        ) : (
+          "Dr. B. R. Ambedkar National Institute of Technology, Jalandhar"
+        )}
+      </figcaption>
     </figure>
   );
 }
@@ -104,7 +139,6 @@ function SiteLayout() {
           <Route element={<NotFoundPage />} path="*" />
         </Routes>
       </main>
-      <SiteFooter />
     </>
   );
 }
@@ -130,6 +164,7 @@ const verifiedCommitteePortraits: Record<string, string> = {
   "Dr. Neetu Sood": drNeetuSoodPortrait,
   "Dr. Nitesh Kashyap": drNiteshKashyapPortrait,
   "Dr. Pawan Kumar Verma": drPawanKumarVermaPortrait,
+  "Dr. Pankaj Verma": drPankajVermaPortrait,
   "Dr. Manjeet Singh": drManjeetSinghPortrait,
   "Dr. Hemant Kumar": drHemantKumarPortrait,
   "Dr. Robin Kalyan": drRobinKalyanPortrait,
@@ -155,11 +190,23 @@ const verifiedCommitteePortraits: Record<string, string> = {
   "Prof. Anish Sachdeva": profAnishSachdevaPortrait,
   "Prof. Manish Gaur": profManishGaurPortrait,
   "Prof. Sudeb Dasgupta": profSudebDasguptaPortrait,
+  "Dr Mohit Dua": drMohitDuaPortrait,
+  "Dr Mrityunjay Singh": drMrityunjaySinghPortrait,
 };
 
 function getMemberInitials(name: string) {
-  const words = name.replace(/^(?:Prof\.|Dr\.?)\s+/i, "").trim().split(/\s+/);
+  const baseName = name.split(",")[0].trim();
+  const words = baseName.replace(/^(?:Prof\.|Dr\.?)\s+/i, "").trim().split(/\s+/);
   return `${words[0]?.[0] ?? ""}${words[words.length - 1]?.[0] ?? ""}`.toUpperCase();
+}
+
+function getCommitteeMemberPortrait(name: string) {
+  const baseName = getCommitteeMemberBaseName(name);
+  return verifiedCommitteePortraits[name] ?? verifiedCommitteePortraits[baseName];
+}
+
+function getCommitteeMemberBaseName(name: string) {
+  return name.split(",")[0].trim();
 }
 
 function HomePage() {
@@ -194,9 +241,12 @@ function HomePage() {
           <p className="date-note">{conference.dateNote}</p>
         </div>
         <div className="hero-host">
-          <p>Organised by</p>
-          <strong>Dr. B. R. Ambedkar National Institute of Technology</strong>
-          <span>Jalandhar, Punjab, India</span>
+          <img alt="NIT Jalandhar" className="hero-nitj-logo" src={nitjLogo} />
+          <div>
+            <p>Organised by</p>
+            <strong>Dr. B. R. Ambedkar National Institute of Technology</strong>
+            <span>Jalandhar, Punjab, India</span>
+          </div>
           <Link to="/call-for-papers">Explore conference details <span aria-hidden="true">→</span></Link>
         </div>
       </section>
@@ -263,7 +313,8 @@ function HomePage() {
                 <h3 id={headingId}>{role}</h3>
                 <div className="home-committee-grid">
                   {members.map((name, memberIndex) => {
-                    const portrait = verifiedCommitteePortraits[name];
+                    const portrait = getCommitteeMemberPortrait(name);
+                    const baseName = getCommitteeMemberBaseName(name);
                     return (
                       <article
                         aria-label={name}
@@ -272,7 +323,7 @@ function HomePage() {
                       >
                         {portrait ? (
                           <img
-                            alt={`Portrait of ${name}`}
+                            alt={`Portrait of ${baseName}`}
                             className="home-committee-portrait home-committee-portrait-image"
                             loading="lazy"
                             src={portrait}
@@ -287,7 +338,10 @@ function HomePage() {
                           </div>
                         )}
                         <div className="home-committee-details">
-                          <h4>{name}</h4>
+                          <h4>{baseName}</h4>
+                          {name !== baseName && (
+                            <small>{name.slice(baseName.length + 1).trim()}</small>
+                          )}
                         </div>
                       </article>
                     );
@@ -355,6 +409,13 @@ function AboutPage() {
 function CallForPapersPage() {
   const proposalOverview =
     "The Second International Conference on “International Conference on Intelligent Processing, Hardware, Electronics, and Radio Systems (CIPHER-2028)” serves as a premier international forum for presenting state-of-the-art research, technological innovations, and emerging trends in intelligent processing, advanced hardware, electronics, and radio systems. The conference focuses on cutting-edge areas such as Artificial Intelligence and Machine Learning, VLSI and Semiconductor Technologies, Analog and Mixed-Signal Integrated Circuits, Advanced Communication Systems, RF and Microwave Engineering, Antenna Technologies, 5G/6G Communication, Embedded Systems, Internet of Things (IoT), and Cyber-Physical Systems. By bringing together experts from academia, research organizations, and industry across the globe, CIPHER-2028 aims to foster knowledge exchange, interdisciplinary collaboration, and technological innovation to address contemporary and future challenges in intelligent computing, electronic hardware, and next-generation communication systems.";
+  const trackPhotos = [
+    { src: track1Ai, alt: "Artificial intelligence, computing and emerging technology illustration" },
+    { src: track2Vlsi, alt: "VLSI semiconductor and electronic circuit board illustration" },
+    { src: track3Rf, alt: "Microwave, RF, antenna and circuit design illustration" },
+    { src: track4Robotics, alt: "Robotics, embedded systems and intelligent automation illustration" },
+    { src: track5Biomedical, alt: "Biomedical electronics and sustainable technology illustration" },
+  ];
 
   return (
     <div className="cfp-page">
@@ -408,28 +469,17 @@ function CallForPapersPage() {
               </div>
               <figure className="cfp-track-photo">
                 <img
-                  alt={index % 2 === 0
-                    ? "Campus grounds and academic building at NIT Jalandhar"
-                    : "Main entrance gate of NIT Jalandhar"}
+                  alt={trackPhotos[index]?.alt
+                    ?? "Campus grounds and academic building at NIT Jalandhar"}
                   loading="lazy"
-                  src={index % 2 === 0 ? nitjCampus : nitjGate}
+                  src={trackPhotos[index]?.src
+                    ?? (index % 2 === 0 ? nitjCampus : nitjGate)}
                 />
-                <figcaption>NIT Jalandhar campus</figcaption>
+                <figcaption>{trackPhotos[index] ? `Track ${index + 1}` : "NIT Jalandhar campus"}</figcaption>
               </figure>
             </div>
           </article>
         ))}
-      </section>
-      <section className="cfp-dates" aria-labelledby="cfp-dates-heading">
-        <div className="cfp-dates-heading">
-          <h2 id="cfp-dates-heading">Proposed Important Dates</h2>
-          <StatusNote>All milestones are tentative.</StatusNote>
-        </div>
-        <ResponsiveTable
-          caption="Proposed conference schedule milestones — tentative"
-          headers={["Milestone", "Proposed date", "Status"]}
-          rows={milestones.map(({ name, date }) => [name, date, "Tentative"])}
-        />
       </section>
     </div>
   );
@@ -714,7 +764,7 @@ function ContactPage() {
           <h2>Dr B R Ambedkar National Institute of Technology</h2>
           <p>Jalandhar, Punjab, India</p>
           <StatusNote>{conference.dates} · tentative proposed dates</StatusNote>
-          <CampusPhoto />
+          <CampusPhoto locationHref="https://www.google.com/maps/search/?api=1&query=Dr.+B.+R.+Ambedkar+National+Institute+of+Technology+Jalandhar" />
         </div>
         <div className="contact-details">
           <p className="eyebrow">Confirmed in proposal</p>
