@@ -14,6 +14,7 @@ import {
 import { PageIntro } from "./components/PageIntro";
 import { ResponsiveTable } from "./components/ResponsiveTable";
 import { SiteHeader } from "./components/SiteHeader";
+import { SiteFooter } from "./components/SiteFooter";
 import { eceFacultyNames } from "./data/ece-faculty";
 import { homepageOrganizingCommittee } from "./data/homepage-organizing-committee";
 import nitjGate from "./assets/images/nitj-gate.jpeg";
@@ -43,6 +44,8 @@ import drNeetuSoodPortrait from "./assets/images/dr-neetu-sood.png";
 import drNiteshKashyapPortrait from "./assets/images/dr-nitesh-kashyap.png";
 import drPawanKumarVermaPortrait from "./assets/images/dr-pawan-kumar-verma.png";
 import drPankajVermaPortrait from "./assets/images/dr-pankaj-verma.png";
+import drLovKumarPortrait from "./assets/images/dr-lov-kumar.jpg";
+import profManojKumarPortrait from "./assets/images/prof-manoj-kumar.webp";
 import drManjeetSinghPortrait from "./assets/images/dr-manjeet-singh.png";
 import drHemantKumarPortrait from "./assets/images/dr-hemant-kumar.png";
 import drRobinKalyanPortrait from "./assets/images/dr-robin-kalyan.png";
@@ -139,6 +142,7 @@ function SiteLayout() {
           <Route element={<NotFoundPage />} path="*" />
         </Routes>
       </main>
+      <SiteFooter />
     </>
   );
 }
@@ -165,6 +169,8 @@ const verifiedCommitteePortraits: Record<string, string> = {
   "Dr. Nitesh Kashyap": drNiteshKashyapPortrait,
   "Dr. Pawan Kumar Verma": drPawanKumarVermaPortrait,
   "Dr. Pankaj Verma": drPankajVermaPortrait,
+  "Dr. Lov Kumar": drLovKumarPortrait,
+  "Prof. Manoj Kumar": profManojKumarPortrait,
   "Dr. Manjeet Singh": drManjeetSinghPortrait,
   "Dr. Hemant Kumar": drHemantKumarPortrait,
   "Dr. Robin Kalyan": drRobinKalyanPortrait,

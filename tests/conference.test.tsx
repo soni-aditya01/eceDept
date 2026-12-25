@@ -199,7 +199,7 @@ describe("CIPHER-2028 conference site", () => {
     }
   });
 
-  it("shows only the supplied NITJ ECE faculty names on the organizing page", () => {
+  it("shows the supplied NITJ ECE faculty names and shared footer on the organizing page", () => {
     renderRoute("/committees/organizing");
 
     expect(screen.getByRole("heading", { name: "NIT J ECE Department Faculties" })).toBeInTheDocument();
@@ -207,7 +207,7 @@ describe("CIPHER-2028 conference site", () => {
     for (const name of eceFacultyNames) {
       expect(screen.getByText(name)).toBeInTheDocument();
     }
-    expect(screen.queryByText("ramana@nitj.ac.in")).not.toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: "ramana@nitj.ac.in" }).length).toBeGreaterThan(0);
   });
 
   it("shows the full technical program roster on its own page", () => {
@@ -257,9 +257,13 @@ describe("CIPHER-2028 conference site", () => {
   it("shows only the proposal-confirmed contacts", () => {
     renderRoute("/contact");
 
+    expect(screen.getByRole("heading", { name: "Address" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Email us at" })).toBeInTheDocument();
+    for (const email of ["ramana@nitj.ac.in", "ankurkumar@nitj.ac.in"]) {
+      expect(screen.getAllByRole("link", { name: email }).length).toBeGreaterThan(0);
+    }
+    expect(screen.getByText(/The Microsoft CMT service was used/)).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Conference contacts" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "ramana@nitj.ac.in" })).toHaveAttribute("href", "mailto:ramana@nitj.ac.in");
-    expect(screen.getByRole("link", { name: "ankurkumar@nitj.ac.in" })).toHaveAttribute("href", "mailto:ankurkumar@nitj.ac.in");
     expect(screen.getByRole("img", { name: "Campus grounds and academic building at NIT Jalandhar" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Open NIT Jalandhar location on Google Maps" })).toHaveAttribute(
       "href",
