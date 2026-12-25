@@ -48,7 +48,7 @@ export function SiteHeader() {
             src={cipherLogo}
           />
           <span>
-            <strong>2nd International Conference</strong>
+            <strong>2nd International Conference on Intelligent Processing, Hardware, Electronics, and Radio Systems (CIPHER-2028)</strong>
             <small className="brand-institution">
               <img alt="" aria-hidden="true" src={nitjLogo} />
               <span>NIT Jalandhar</span>

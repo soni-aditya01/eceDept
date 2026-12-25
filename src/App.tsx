@@ -6,6 +6,7 @@ import {
   conference,
   contacts,
   editionScope,
+  homepageSpeakers,
   milestones,
   registrationFees,
   speakers,
@@ -40,7 +41,7 @@ import drBSainiPortrait from "./assets/images/dr-b-s-saini.jpg";
 import drMamtaKhoslaPortrait from "./assets/images/dr-mamta-khosla.jpg";
 import drMohitDuaPortrait from "./assets/images/dr-mohit-dua.png";
 import drMrityunjaySinghPortrait from "./assets/images/dr-mrityunjay-singh.png";
-import drNeetuSoodPortrait from "./assets/images/dr-neetu-sood.png";
+import drNeetuSoodPortrait from "./assets/images/dr-neetu-sood.jpg";
 import drNiteshKashyapPortrait from "./assets/images/dr-nitesh-kashyap.png";
 import drPawanKumarVermaPortrait from "./assets/images/dr-pawan-kumar-verma.png";
 import drPankajVermaPortrait from "./assets/images/dr-pankaj-verma.png";
@@ -71,6 +72,16 @@ import profAnishSachdevaPortrait from "./assets/images/prof-anish-sachdeva.webp"
 import profRohitMehraPortrait from "./assets/images/prof-rohit-mehra.webp";
 import profManishGaurPortrait from "./assets/images/prof-manish-gaur.webp";
 import profSudebDasguptaPortrait from "./assets/images/prof-sudeb-dasgupta.jpg";
+import speakerRamBilasPachoriPortrait from "./assets/images/speaker-ram-bilas-pachori.jpg";
+import speakerAdityaBillorePortrait from "./assets/images/speaker-aditya-billore.jpg";
+import speakerBharmjeetPortrait from "./assets/images/speaker-bharmjeet.jpg";
+import speakerMukeshKumarPortrait from "./assets/images/speaker-mukesh-kumar.jpg";
+import speakerRajendraSinghPortrait from "./assets/images/speaker-rajendra-singh.jpg";
+import speakerPreetYadavPortrait from "./assets/images/speaker-preet-yadav.jpg";
+import speakerSNSinghPortrait from "./assets/images/speaker-s-n-singh.jpg";
+import speakerPrernaGaurPortrait from "./assets/images/speaker-prerna-gaur.png";
+import speakerDavidBrownPortrait from "./assets/images/speaker-david-brown.jpg";
+import speakerMuftiMahmudPortrait from "./assets/images/speaker-mufti-mahmud.png";
 
 function CampusPhoto({ locationHref }: { locationHref?: string } = {}) {
   return (
@@ -200,6 +211,20 @@ const verifiedCommitteePortraits: Record<string, string> = {
   "Dr Mrityunjay Singh": drMrityunjaySinghPortrait,
 };
 
+const speakerPortraits: Record<string, string> = {
+  "Prof. S. N. Singh": speakerSNSinghPortrait,
+  "Prof. Manish Gaur": profManishGaurPortrait,
+  "Prof. Prerna Gaur": speakerPrernaGaurPortrait,
+  "Mr. Preet Yadav": speakerPreetYadavPortrait,
+  "Prof. Rajendra Singh": speakerRajendraSinghPortrait,
+  "Prof. Mukesh Kumar": speakerMukeshKumarPortrait,
+  "Prof. Bharmjeet": speakerBharmjeetPortrait,
+  "Prof. Aditya Billore": speakerAdityaBillorePortrait,
+  "Prof. Mufti Mahmud": speakerMuftiMahmudPortrait,
+  "Prof. David Brown": speakerDavidBrownPortrait,
+  "Prof. Ram Bilas Pachori": speakerRamBilasPachoriPortrait,
+};
+
 function getMemberInitials(name: string) {
   const baseName = name.split(",")[0].trim();
   const words = baseName.replace(/^(?:Prof\.|Dr\.?)\s+/i, "").trim().split(/\s+/);
@@ -304,56 +329,92 @@ function HomePage() {
       <section className="home-committee section-block" aria-labelledby="home-committee-title">
         <div className="home-committee-inner">
           <div className="home-committee-heading">
-            <p className="eyebrow">Proposed committee</p>
             <h2 id="home-committee-title">Organizing Committee</h2>
-            <p>Committee roles and names are proposed and subject to confirmation.</p>
           </div>
           {homepageOrganizingCommittee.map(({ role, members }, roleIndex) => {
             const headingId = `home-committee-role-${roleIndex}`;
             return (
-              <section
-                aria-labelledby={headingId}
-                className="home-committee-group"
-                key={role}
-              >
-                <h3 id={headingId}>{role}</h3>
-                <div className="home-committee-grid">
-                  {members.map((name, memberIndex) => {
-                    const portrait = getCommitteeMemberPortrait(name);
-                    const baseName = getCommitteeMemberBaseName(name);
-                    return (
-                      <article
-                        aria-label={name}
-                        className="home-committee-card"
-                        key={`${name}-${memberIndex}`}
-                      >
-                        {portrait ? (
-                          <img
-                            alt={`Portrait of ${baseName}`}
-                            className="home-committee-portrait home-committee-portrait-image"
-                            loading="lazy"
-                            src={portrait}
-                          />
-                        ) : (
-                          <div
-                            aria-label={`Portrait placeholder for ${name}`}
-                            className="home-committee-portrait"
-                            role="img"
-                          >
-                            <span aria-hidden="true">{getMemberInitials(name)}</span>
-                          </div>
-                        )}
-                        <div className="home-committee-details">
-                          <h4>{baseName}</h4>
-                          {name !== baseName && (
-                            <small>{name.slice(baseName.length + 1).trim()}</small>
+              <>
+                <section
+                  aria-labelledby={headingId}
+                  className="home-committee-group"
+                  key={role}
+                >
+                  <h3 id={headingId}>{role}</h3>
+                  <div className="home-committee-grid">
+                    {members.map((name, memberIndex) => {
+                      const portrait = getCommitteeMemberPortrait(name);
+                      const baseName = getCommitteeMemberBaseName(name);
+                      return (
+                        <article
+                          aria-label={name}
+                          className="home-committee-card"
+                          key={`${name}-${memberIndex}`}
+                        >
+                          {portrait ? (
+                            <img
+                              alt={`Portrait of ${baseName}`}
+                              className={`home-committee-portrait home-committee-portrait-image${baseName === "Prof. Arun Khosla" ? " portrait-arun-khosla" : ""}${baseName === "Dr. Lov Kumar" ? " portrait-lov-kumar" : ""}`}
+                              loading="lazy"
+                              src={portrait}
+                            />
+                          ) : (
+                            <div
+                              aria-label={`Portrait placeholder for ${name}`}
+                              className="home-committee-portrait"
+                              role="img"
+                            >
+                              <span aria-hidden="true">{getMemberInitials(name)}</span>
+                            </div>
                           )}
-                        </div>
-                      </article>
-                    );
-                  })}
-                </div>
-              </section>
+                          <div className="home-committee-details">
+                            <h4>{baseName}</h4>
+                            {name !== baseName && (
+                              <small>{name.slice(baseName.length + 1).trim()}</small>
+                            )}
+                          </div>
+                        </article>
+                      );
+                    })}
+                  </div>
+                </section>
+                {role === "General Chair" && (
+                  <section className="home-speakers" aria-labelledby="home-speakers-title">
+                  <h3 id="home-speakers-title">Keynote Speakers</h3>
+                  <div className="home-speakers-grid">
+                    {homepageSpeakers.map((speaker, speakerIndex) => {
+                      const portrait = speakerPortraits[speaker.name];
+                      const words = speaker.name.replace(/^(?:Prof\.|Dr\.?|Mr\.?)\s+/i, "").trim().split(/\s+/);
+                      const initials = `${words[0]?.[0] ?? ""}${words[words.length - 1]?.[0] ?? ""}`.toUpperCase();
+                      return (
+                        <article className="home-speaker-card" key={`${speaker.name}-${speakerIndex}`}>
+                          {portrait ? (
+                            <img
+                              alt={`Portrait of ${speaker.name}`}
+                              className="home-speaker-portrait"
+                              loading="lazy"
+                              src={portrait}
+                            />
+                          ) : (
+                            <div
+                              aria-label={`Portrait placeholder for ${speaker.name}`}
+                              className="home-speaker-portrait home-speaker-placeholder"
+                              role="img"
+                            >
+                              <span aria-hidden="true">{initials}</span>
+                            </div>
+                          )}
+                          <div className="home-speaker-details">
+                            <h4>{speaker.name}</h4>
+                            <small>{speaker.affiliation}</small>
+                          </div>
+                        </article>
+                      );
+                    })}
+                  </div>
+                </section>
+              )}
+              </>
             );
           })}
         </div>

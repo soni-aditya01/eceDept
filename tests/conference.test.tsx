@@ -9,6 +9,7 @@ import { eceFacultyNames } from "../src/data/ece-faculty";
 import { homepageOrganizingCommittee } from "../src/data/homepage-organizing-committee";
 import {
   conference,
+  homepageSpeakers,
   milestones,
   registrationFees,
   speakers,
@@ -91,7 +92,7 @@ describe("CIPHER-2028 conference site", () => {
     const expectedMemberCount = homepageOrganizingCommittee
       .reduce((count, role) => count + role.members.length, 0);
 
-    expect(within(gallery).getAllByRole("article")).toHaveLength(expectedMemberCount);
+    expect(within(gallery).getAllByRole("article")).toHaveLength(expectedMemberCount + homepageSpeakers.length);
     expect(
       within(gallery).getAllByRole("heading", { level: 3 }).slice(0, 3).map((heading) => heading.textContent),
     ).toEqual(["Chief Patron", "Co-Patron", "Honorary Chair"]);
@@ -108,7 +109,7 @@ describe("CIPHER-2028 conference site", () => {
       "Prof. Manish Gaur",
       "Prof. Sudeb Dasgupta",
     ]) {
-      expect(within(gallery).getByRole("heading", { name })).toBeInTheDocument();
+      expect(within(gallery).getAllByRole("heading", { name }).length).toBeGreaterThan(0);
     }
     expect(within(gallery).getByRole("img", { name: "Portrait of Prof. R. K. Nagaria" })).toBeInTheDocument();
     expect(within(gallery).getByRole("img", { name: "Portrait of Prof. Arun Khosla" })).toBeInTheDocument();
