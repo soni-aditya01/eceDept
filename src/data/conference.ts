@@ -127,11 +127,11 @@ export const tracks: Track[] = [
 ];
 
 export const milestones = [
-  { name: "Full Paper Submission", date: "31 October 2027" },
-  { name: "Acceptance Notification", date: "25 December 2027" },
-  { name: "Camera Ready Paper Submission", date: "15 January 2028" },
-  { name: "Early Bird Registration", date: "30 January 2028" },
-  { name: "Regular Registration", date: "15 February 2028" },
+  { name: "Full Paper Submission", date: "30 September 2027" },
+  { name: "Acceptance Notification", date: "25 November 2027" },
+  { name: "Camera Ready Paper Submission", date: "25 December 2027" },
+  { name: "Early Bird Registration", date: "10 January 2028" },
+  { name: "Regular Registration", date: "25 January 2028" },
   { name: "Conference", date: conference.dates },
 ] as const;
 
@@ -167,14 +167,14 @@ export const registrationFees = [
 ] as const;
 
 export const speakers = [
-  { session: "Inaugural Session / Plenary Talk", name: "Prof. S. N. Singh", affiliation: "Director, IIIT Gwalior" },
+  { session: "Inaugural Session / Plenary Talk", name: "Prof. Sudeb Dasgupta", affiliation: "IIT Roorkee" },
   { session: "Inaugural Session / Plenary Talk", name: "Prof. Manish Gaur", affiliation: "Director, IIIT Una" },
   { session: "Invited Expert Talk", name: "Prof. Prerna Gaur", affiliation: "Director, NSUT-West Campus" },
   { session: "Invited Expert Talk", name: "Mr. Preet Yadav", affiliation: "NXP Semiconductor" },
   { session: "Invited Expert Talk", name: "Prof. Rajendra Singh", affiliation: "IIT Delhi" },
   { session: "Invited Expert Talk", name: "Prof. Manoj Saxsena", affiliation: "DU" },
   { session: "Invited Expert Talk", name: "Prof. Mukesh Kumar", affiliation: "IIT Indore" },
-  { session: "Invited Expert Talk", name: "Prof. Santoosh", affiliation: "IIT Indore" },
+  { session: "Invited Expert Talk", name: "Prof. Santosh Kumar Vishvakarma", affiliation: "IIT Indore" },
   { session: "Invited Expert Talk", name: "Prof. Bharmjeet", affiliation: "Director NIT" },
   { session: "Invited Expert Talk", name: "Prof. Aditya Billore", affiliation: "IIM Indore" },
   { session: "Invited Expert Talk", name: "Prof. Mufti Mahmud", affiliation: "KFUPM Saudi Arabia" },
@@ -183,14 +183,14 @@ export const speakers = [
 ] as const;
 
 export const homepageSpeakers = [
-  { name: "Prof. S. N. Singh", affiliation: "Director, IIIT Gwalior" },
+  { name: "Prof. Sudeb Dasgupta", affiliation: "IIT Roorkee" },
   { name: "Prof. Manish Gaur", affiliation: "Director, IIIT Una" },
   { name: "Prof. Prerna Gaur", affiliation: "Director, NSUT-West Campus" },
   { name: "Mr. Preet Yadav", affiliation: "NXP Semiconductor" },
   { name: "Prof. Rajendra Singh", affiliation: "IIT Delhi" },
   { name: "Prof. Manoj Saxsena", affiliation: "DU" },
   { name: "Prof. Mukesh Kumar", affiliation: "IIT Indore" },
-  { name: "Prof. Santoosh", affiliation: "IIT Indore" },
+  { name: "Prof. Santosh Kumar Vishvakarma", affiliation: "IIT Indore" },
   { name: "Prof. Bharmjeet", affiliation: "Director NIT" },
   { name: "Prof. Aditya Billore", affiliation: "IIM Indore" },
   { name: "Prof. Mufti Mahmud", affiliation: "KFUPM Saudi Arabia" },

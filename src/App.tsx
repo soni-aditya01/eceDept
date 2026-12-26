@@ -68,9 +68,10 @@ import drGurpreetKaurPortrait from "./assets/images/dr-gurpreet-kaur.webp";
 import drTanuWadheraPortrait from "./assets/images/dr-tanu-wadhera.webp";
 import drMohitKumarPortrait from "./assets/images/dr-mohit-kumar.png";
 import profBKKanaujiaPortrait from "./assets/images/prof-b-k-kanaujia.jpg";
-import profAnishSachdevaPortrait from "./assets/images/prof-anish-sachdeva.webp";
+import profAnishSachdevaPortrait from "./assets/images/prof-anish-sachdeva.png";
 import profRohitMehraPortrait from "./assets/images/prof-rohit-mehra.webp";
 import profManishGaurPortrait from "./assets/images/prof-manish-gaur.webp";
+import profAnilKumarTripathiPortrait from "./assets/images/prof-anil-kumar-tripathi.jpg";
 import profSudebDasguptaPortrait from "./assets/images/prof-sudeb-dasgupta.jpg";
 import speakerRamBilasPachoriPortrait from "./assets/images/speaker-ram-bilas-pachori.jpg";
 import speakerAdityaBillorePortrait from "./assets/images/speaker-aditya-billore.jpg";
@@ -78,10 +79,11 @@ import speakerBharmjeetPortrait from "./assets/images/speaker-bharmjeet.jpg";
 import speakerMukeshKumarPortrait from "./assets/images/speaker-mukesh-kumar.jpg";
 import speakerRajendraSinghPortrait from "./assets/images/speaker-rajendra-singh.jpg";
 import speakerPreetYadavPortrait from "./assets/images/speaker-preet-yadav.jpg";
-import speakerSNSinghPortrait from "./assets/images/speaker-s-n-singh.jpg";
 import speakerPrernaGaurPortrait from "./assets/images/speaker-prerna-gaur.png";
 import speakerDavidBrownPortrait from "./assets/images/speaker-david-brown.jpg";
 import speakerMuftiMahmudPortrait from "./assets/images/speaker-mufti-mahmud.png";
+import speakerManojSaxsenaPortrait from "./assets/images/speaker-manoj-saxsena.png";
+import speakerSantoshKumarVishvakarmaPortrait from "./assets/images/speaker-santosh-kumar-vishvakarma.png";
 
 function CampusPhoto({ locationHref }: { locationHref?: string } = {}) {
   return (
@@ -206,18 +208,20 @@ const verifiedCommitteePortraits: Record<string, string> = {
   "Prof. Rohit Mehra": profRohitMehraPortrait,
   "Prof. Anish Sachdeva": profAnishSachdevaPortrait,
   "Prof. Manish Gaur": profManishGaurPortrait,
-  "Prof. Sudeb Dasgupta": profSudebDasguptaPortrait,
+  "Prof. Anil Kumar Tripathi": profAnilKumarTripathiPortrait,
   "Dr Mohit Dua": drMohitDuaPortrait,
   "Dr Mrityunjay Singh": drMrityunjaySinghPortrait,
 };
 
 const speakerPortraits: Record<string, string> = {
-  "Prof. S. N. Singh": speakerSNSinghPortrait,
+  "Prof. Sudeb Dasgupta": profSudebDasguptaPortrait,
   "Prof. Manish Gaur": profManishGaurPortrait,
   "Prof. Prerna Gaur": speakerPrernaGaurPortrait,
   "Mr. Preet Yadav": speakerPreetYadavPortrait,
   "Prof. Rajendra Singh": speakerRajendraSinghPortrait,
+  "Prof. Manoj Saxsena": speakerManojSaxsenaPortrait,
   "Prof. Mukesh Kumar": speakerMukeshKumarPortrait,
+  "Prof. Santosh Kumar Vishvakarma": speakerSantoshKumarVishvakarmaPortrait,
   "Prof. Bharmjeet": speakerBharmjeetPortrait,
   "Prof. Aditya Billore": speakerAdityaBillorePortrait,
   "Prof. Mufti Mahmud": speakerMuftiMahmudPortrait,
@@ -631,10 +635,6 @@ function RegistrationPage() {
           headers={["Milestone", "Proposed date", "Status"]}
           rows={milestones.map(({ name, date }) => [name, date, "Tentative"])}
         />
-        <p className="small-note">
-          The proposal spells the regular-registration month “Fab’28”; February
-          is shown provisionally and needs organizer confirmation.
-        </p>
       </section>
     </div>
   );

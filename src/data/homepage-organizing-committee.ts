@@ -16,7 +16,7 @@ export const homepageOrganizingCommittee = [
     role: "Honorary Chair",
     members: [
       "Prof. Manish Gaur, Director, IIIT Una",
-      "Prof. Sudeb Dasgupta, IIT Roorkee",
+      "Prof. Anil Kumar Tripathi, Director, IISER Mohali",
     ],
   },
   {
@@ -96,24 +96,22 @@ export const homepageOrganizingCommittee = [
   {
     role: "Finance Chair / Treasurer",
     members: [
-      "Dr V Narasimha Nayak, NIT Jalandhar",
-      "Dr. Robin Kalyan, NIT Jalandhar",
       "Dr. Chandan Kumar Singh, NIT Jalandhar",
+      "Dr. Lalit, NIT Jalandhar",
     ],
   },
   {
     role: "Hospitality Chair",
     members: [
       "Dr. Tarun Chaudhary, NIT Jalandhar",
-      "Dr. Amar nath, NIT Jalandhar",
       "Dr. Vandita Sharma, NIT Jalandhar",
     ],
   },
   {
     role: "Registration Chair",
     members: [
+      "Dr. Amar nath, NIT Jalandhar",
       "Dr. Amina Girdher, NIT Jalandhar",
-      "Dr Sumon Modak, NIT Jalandhar",
     ],
   },
   {

@@ -232,7 +232,6 @@ describe("CIPHER-2028 conference site", () => {
     expect(within(feeTable).getAllByRole("row")).toHaveLength(registrationFees.length + 2);
     expect(screen.getByRole("heading", { name: "Payment Details" })).toBeInTheDocument();
     expect(screen.getByText(/payment instructions and the registration portal will be added when confirmed/i)).toBeInTheDocument();
-    expect(screen.getByText(/proposal spells the regular-registration month “Fab’28”/i)).toBeInTheDocument();
     for (const fee of registrationFees) {
       expect(screen.getByText(fee.category)).toBeInTheDocument();
       expect(screen.getByText(fee.indiaIEEE)).toBeInTheDocument();
